@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="claim_voucher" pageWidth="595" pageHeight="842" columnWidth="515" leftMargin="40" rightMargin="40" topMargin="40" bottomMargin="40">
+    <parameter name="reportTitle" class="java.lang.String"/>
+    <parameter name="generatedAt" class="java.lang.String"/>
+    <parameter name="claimId" class="java.lang.Long"/>
+    <parameter name="title" class="java.lang.String"/>
+    <parameter name="category" class="java.lang.String"/>
+    <parameter name="amount" class="java.lang.String"/>
+    <parameter name="description" class="java.lang.String"/>
+    <parameter name="status" class="java.lang.String"/>
+    <parameter name="managerRemark" class="java.lang.String"/>
+    <parameter name="employeeName" class="java.lang.String"/>
+    <parameter name="approvedByName" class="java.lang.String"/>
+    <parameter name="createdAt" class="java.lang.String"/>
+    <title>
+        <band height="90">
+            <rectangle radius="8">
+                <reportElement x="0" y="0" width="515" height="75" backcolor="#4F46E5" mode="Opaque"/>
+                <graphicElement><pen lineWidth="0.0"/></graphicElement>
+            </rectangle>
+            <textField>
+                <reportElement x="20" y="15" width="380" height="28" forecolor="#FFFFFF"/>
+                <textElement><font size="18" isBold="true"/></textElement>
+                <textFieldExpression><![CDATA[$P{reportTitle}]]></textFieldExpression>
+            </textField>
+            <staticText>
+                <reportElement x="20" y="45" width="300" height="18" forecolor="#E0E7FF"/>
+                <textElement><font size="10"/></textElement>
+                <text><![CDATA[SpendFlow Enterprise Expense Reimbursement]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="350" y="25" width="145" height="20" forecolor="#FFFFFF"/>
+                <textElement textAlignment="Right"><font size="12" isBold="true"/></textElement>
+                <textFieldExpression><![CDATA["#" + $P{claimId}]]></textFieldExpression>
+            </textField>
+        </band>
+    </title>
+    <detail>
+        <band height="380">
+            <rectangle radius="8">
+                <reportElement x="0" y="10" width="515" height="310" backcolor="#F8FAFC" mode="Opaque"/>
+                <graphicElement><pen lineWidth="1.0" lineColor="#CBD5E1"/></graphicElement>
+            </rectangle>
+
+            <staticText><reportElement x="25" y="30" width="130" height="20" forecolor="#64748B"/><textElement><font size="10" isBold="true"/></textElement><text><![CDATA[Claim Title:]]></text></staticText>
+            <textField><reportElement x="165" y="30" width="325" height="20" forecolor="#0F172A"/><textElement><font size="11" isBold="true"/></textElement><textFieldExpression><![CDATA[$P{title}]]></textFieldExpression></textField>
+
+            <staticText><reportElement x="25" y="60" width="130" height="20" forecolor="#64748B"/><textElement><font size="10" isBold="true"/></textElement><text><![CDATA[Employee Name:]]></text></staticText>
+            <textField><reportElement x="165" y="60" width="325" height="20" forecolor="#1E293B"/><textElement><font size="10"/></textElement><textFieldExpression><![CDATA[$P{employeeName}]]></textFieldExpression></textField>
+
+            <staticText><reportElement x="25" y="90" width="130" height="20" forecolor="#64748B"/><textElement><font size="10" isBold="true"/></textElement><text><![CDATA[Category:]]></text></staticText>
+            <textField><reportElement x="165" y="90" width="325" height="20" forecolor="#1E293B"/><textElement><font size="10"/></textElement><textFieldExpression><![CDATA[$P{category}]]></textFieldExpression></textField>
+
+            <staticText><reportElement x="25" y="120" width="130" height="20" forecolor="#64748B"/><textElement><font size="10" isBold="true"/></textElement><text><![CDATA[Amount:]]></text></staticText>
+            <textField><reportElement x="165" y="120" width="325" height="22" forecolor="#4F46E5"/><textElement><font size="13" isBold="true"/></textElement><textFieldExpression><![CDATA[$P{amount}]]></textFieldExpression></textField>
+
+            <staticText><reportElement x="25" y="152" width="130" height="20" forecolor="#64748B"/><textElement><font size="10" isBold="true"/></textElement><text><![CDATA[Status:]]></text></staticText>
+            <textField><reportElement x="165" y="152" width="325" height="20" forecolor="#059669"/><textElement><font size="11" isBold="true"/></textElement><textFieldExpression><![CDATA[$P{status}]]></textFieldExpression></textField>
+
+            <staticText><reportElement x="25" y="182" width="130" height="20" forecolor="#64748B"/><textElement><font size="10" isBold="true"/></textElement><text><![CDATA[Submitted At:]]></text></staticText>
+            <textField><reportElement x="165" y="182" width="325" height="20" forecolor="#1E293B"/><textElement><font size="10"/></textElement><textFieldExpression><![CDATA[$P{createdAt}]]></textFieldExpression></textField>
+
+            <staticText><reportElement x="25" y="212" width="130" height="20" forecolor="#64748B"/><textElement><font size="10" isBold="true"/></textElement><text><![CDATA[Approved By:]]></text></staticText>
+            <textField><reportElement x="165" y="212" width="325" height="20" forecolor="#1E293B"/><textElement><font size="10"/></textElement><textFieldExpression><![CDATA[$P{approvedByName}]]></textFieldExpression></textField>
+
+            <staticText><reportElement x="25" y="242" width="130" height="20" forecolor="#64748B"/><textElement><font size="10" isBold="true"/></textElement><text><![CDATA[Description:]]></text></staticText>
+            <textField textAdjust="StretchHeight"><reportElement x="165" y="242" width="325" height="30" forecolor="#334155"/><textElement><font size="9"/></textElement><textFieldExpression><![CDATA[$P{description}]]></textFieldExpression></textField>
+
+            <staticText><reportElement x="25" y="280" width="130" height="20" forecolor="#64748B"/><textElement><font size="10" isBold="true"/></textElement><text><![CDATA[Manager Remark:]]></text></staticText>
+            <textField textAdjust="StretchHeight"><reportElement x="165" y="280" width="325" height="30" forecolor="#334155"/><textElement><font size="9"/></textElement><textFieldExpression><![CDATA[$P{managerRemark}]]></textFieldExpression></textField>
+
+            <staticText><reportElement x="25" y="345" width="180" height="18" forecolor="#64748B"/><textElement><font size="9"/></textElement><text><![CDATA[Prepared By: ____________________]]></text></staticText>
+            <staticText><reportElement x="315" y="345" width="180" height="18" forecolor="#64748B"/><textElement textAlignment="Right"><font size="9"/></textElement><text><![CDATA[Approved By: ____________________]]></text></staticText>
+        </band>
+    </detail>
+    <pageFooter>
+        <band height="25">
+            <textField>
+                <reportElement x="0" y="5" width="515" height="15" forecolor="#94A3B8"/>
+                <textElement textAlignment="Center"><font size="8"/></textElement>
+                <textFieldExpression><![CDATA["Generated on " + $P{generatedAt} + " | SpendFlow Automated Report"]]></textFieldExpression>
+            </textField>
+        </band>
+    </pageFooter>
+</jasperReport>
