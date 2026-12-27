@@ -5,6 +5,7 @@ frontend/.env
 backend/target/
 backend/.mvn/wrapper/maven-wrapper.jar
 backend/uploads/
+Spring_Security/.metadata/*
 
 .idea/
 .vscode/
